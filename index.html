@@ -1565,6 +1565,7 @@ function renderP(){
 }
 function openP(id){
   const r=PDATA.find(x=>x.form===id);const c=pCalc(r);
+  const cfg=pGetCfg(r.horto);
   const attrNames={subst:'Substrato exposto',solta:'Muda solta',incl:'Muda inclinada',falha:'Cova sem muda',quebr:'Muda quebrada',bacia:'Sem bacia/sulco',sulco:'Muda fora do sulco',coleto:'Coleto afogado'};
   const attrRows=Object.entries(attrNames).map(([k,n])=>{
     const nc=r.parcelas.reduce((s,p)=>s+((p.anoms&&p.anoms[k])||0),0);
@@ -1573,7 +1574,7 @@ function openP(id){
   }).join('');
   const parcRows=r.parcelas.map(p=>{
     const semDens=p.dens==null;
-    const ok=p.dens>=PCFG.dMin&&p.dens<=PCFG.dMax;
+    const ok=p.dens>=cfg.dMin&&p.dens<=cfg.dMax;
     const anomStr=Object.entries(p.anoms).filter(([k,v])=>v>0).map(([k,v])=>`${attrNames[k]}: ${v}`).join(', ')||'—';
     const statusCell=semDens
       ? `<span class="badge" style="background:#F3F4F6;color:#6B7280" title="Densidade descartada — valor inválido no formulário. Anomalias mantidas.">densidade descartada</span>`
@@ -1587,15 +1588,15 @@ function openP(id){
     <div class="msub">${r.equipe||''} · ${r.regional||''} · ${(r.data||'').split(' ')[0]||'—'} · Genético: ${r.genetico||'—'}</div>
     <div style="margin-bottom:10px">${st}${r.obs?`<div class="obs-badge" style="display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-radius:8px;margin-top:8px;font-size:12px;font-weight:normal;background:#FEF3C7;border:1px solid #F59E0B;color:#78350F;max-width:100%;white-space:normal"><span style="font-size:16px;flex-shrink:0">📋</span><span><b>Ação corretiva:</b> ${r.obs}</span></div>`:''}</div>
     <div class="mgrid">
-      <div class="mrow"><span>Nota anomalias (${PCFG.pAnom}%)</span><span class="notaC ${nClsPart(c.notaAnom)}">${c.notaAnom}</span></div>
-      <div class="mrow"><span>Nota densidade (${PCFG.pDens}%)</span><span class="notaC ${nClsPart(c.notaDens)}">${c.notaDens}</span></div>
-      <div class="mrow"><span>% parcelas OK (${PCFG.pParc}%)</span><span class="notaC ${nClsPart(c.pctParc)}">${c.pctParc}%</span></div>
+      <div class="mrow"><span>Nota anomalias (${cfg.pAnom}%)</span><span class="notaC ${nClsPart(c.notaAnom)}">${c.notaAnom}</span></div>
+      <div class="mrow"><span>Nota densidade (${cfg.pDens}%)</span><span class="notaC ${nClsPart(c.notaDens)}">${c.notaDens}</span></div>
+      <div class="mrow"><span>% parcelas OK (${cfg.pParc}%)</span><span class="notaC ${nClsPart(c.pctParc)}">${c.pctParc}%</span></div>
       <div class="mrow"><span><b>Nota final</b></span><span class="notaC ${nCls(c.notaFinal)}" style="font-weight:700">${c.notaFinal}</span></div>
     </div>
     <div class="msec">Anomalias — Total de mudas contadas: ${r.somaDens}</div>
     ${attrRows}
     <div class="mrow" style="border-top:2px solid var(--border);padding-top:8px;margin-top:8px"><span><b>Soma NC% (8 atributos)</b></span><span><b>${c.somaNC.toFixed(2)}%</b> → nota ${c.notaAnom}</span></div>
-    <div class="msec">Densidade — Faixa OK: ${PCFG.dMin}–${PCFG.dMax} plantas/parcela (300m²)</div>
+    <div class="msec">Densidade — Faixa OK: ${cfg.dMin}–${cfg.dMax} plantas/parcela (300m²)</div>
     <div class="mrow"><span>Densidade média</span><span>${c.densMed.toFixed(1)} plantas · ${c.densHa} arv/ha</span></div>
     <div class="mrow"><span>Densidade recomendada</span><span>${r.densRec||'—'} plantas/parcela</span></div>
     <div class="mrow"><span>Parcelas na faixa</span><span>${c.parcConf}/${nParc} = ${c.pctParc}%</span></div>
