@@ -1484,7 +1484,7 @@ let PDATA = window.__PLANTIO_DATA__;
 
 // Config editável do plantio (padrão CMPC)
 let PCFG={dMin:40,dMax:44,pAnom:50,pDens:40,pParc:10};
-const PCFG_CORT={dMin:50,dMax:52,pAnom:50,pDens:40,pParc:10};
+const PCFG_CORT={dMin:50,dMax:54,pAnom:50,pDens:40,pParc:10};
 function pGetCfg(horto){ return (horto&&(horto.toUpperCase().indexOf('CORTICEIRA')>=0||horto.toUpperCase().indexOf('LAGOA III')>=0||horto.toUpperCase().indexOf('CAPAO REDONDO')>=0||horto.toUpperCase().indexOf('CAPÃO REDONDO')>=0))?PCFG_CORT:PCFG; }
 
 function pNotaDens(m,cfg){
