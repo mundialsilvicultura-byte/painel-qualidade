@@ -1,7 +1,7 @@
 const H = require('./helpers');
 
 const PCFG_PADRAO = {dMin:40,dMax:44,pAnom:50,pDens:40,pParc:10};
-const PCFG_CORTICEIRAS = {dMin:50,dMax:52,pAnom:50,pDens:40,pParc:10};
+const PCFG_CORTICEIRAS = {dMin:50,dMax:54,pAnom:50,pDens:40,pParc:10};
 
 function getCfg(horto){
   if(horto && (horto.toUpperCase().indexOf('CORTICEIRA')>=0||horto.toUpperCase().indexOf('LAGOA III')>=0||horto.toUpperCase().indexOf('CAPAO REDONDO')>=0||horto.toUpperCase().indexOf('CAPÃO REDONDO')>=0)) return PCFG_CORTICEIRAS;
